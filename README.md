@@ -20,7 +20,7 @@ iwr https://raw.githubusercontent.com/LyAi-labs/lyai-voz/main/windows/lyai-voz.p
 schtasks /create /f /tn LyAiVoz /sc once /st 23:59 /sd 01/01/2030 /it /tr "C:\Windows\System32\conhost.exe --headless powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $env:USERPROFILE\lyai-voz.ps1"
 ```
 
-The task is **interactive** (`/it`) because only a task in your logged-on session can open the microphone. It never runs on its own; the extension starts it with `schtasks /run`.
+The task is **interactive** (`/it`) because only a task in your logged-on session can open the microphone. It never runs on its own; the extension starts it with `schtasks /run`. If your corporate AV/EDR flags `-ExecutionPolicy Bypass`, sign the local script or use `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and omit `-ExecutionPolicy Bypass`.
 
 **On the server**, set these in VS Code settings:
 
@@ -51,4 +51,4 @@ Report vulnerabilities privately from the **Security** tab.
 
 ## License
 
-MIT
+MIT. Independent community project, not affiliated with Microsoft or OpenAI.

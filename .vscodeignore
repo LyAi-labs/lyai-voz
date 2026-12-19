@@ -3,3 +3,6 @@ src/**
 tsconfig.json
 *.vsix
 windows/**
+instalar.sh
+.gitignore
+.github/**
