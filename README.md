@@ -11,6 +11,16 @@ You work on a server through VS Code Remote-SSH, so the server has no microphone
 
 It sends no newline, so nothing runs until you press Enter.
 
+## Install
+
+Download the latest `.vsix` from [Releases](https://github.com/LyAi-labs/lyai-voz/releases) and install it in VS Code:
+
+```sh
+code --install-extension lyai-voz.vsix
+```
+
+Or via **Extensions → `...` → Install from VSIX…**.
+
 ## Setup
 
 **On the Windows PC** (OpenSSH Server running, your server's public key in `authorized_keys`, [ffmpeg](https://ffmpeg.org/) on `PATH`):
