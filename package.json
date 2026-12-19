@@ -1,0 +1,102 @@
+{
+  "name": "lyai-voz",
+  "displayName": "LyAi Voz",
+  "description": "Dictate from your Windows microphone into a remote VS Code session (SSH): records, transcribes with your own command, and types the text where your cursor is.",
+  "publisher": "lyai",
+  "version": "0.4.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "lyaiVoz.toggle",
+        "title": "LyAi Voz: grabar / terminar nota de voz"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "lyaiVoz.toggle",
+        "key": "ctrl+alt+r"
+      },
+      {
+        "command": "lyaiVoz.toggle",
+        "key": "alt+r",
+        "when": "terminalFocus"
+      }
+    ],
+    "configuration": {
+      "title": "LyAi Voz",
+      "properties": {
+        "lyaiVoz.sshHost": {
+          "type": "string",
+          "default": "",
+          "description": "Host SSH del PC Windows con micrófono (p. ej. mi-pc)"
+        },
+        "lyaiVoz.sshUser": {
+          "type": "string",
+          "default": "",
+          "description": "Usuario Windows"
+        },
+        "lyaiVoz.sshKey": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta de la clave SSH en el servidor"
+        },
+        "lyaiVoz.windowsHome": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta del usuario en Windows (p. ej. C:\\Users\\Usuario)"
+        },
+        "lyaiVoz.task": {
+          "type": "string",
+          "default": "LyAiVoz",
+          "description": "Tarea programada que graba (lyai-voz.ps1)"
+        },
+        "lyaiVoz.transcriber": {
+          "type": "string",
+          "default": "",
+          "description": "Comando que recibe la ruta del audio e imprime el texto"
+        },
+        "lyaiVoz.localDir": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta del servidor para los audios (vacío = carpeta privada en /run/user/<uid>/lyai-voz)"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LyAi-labs/lyai-voz.git"
+  },
+  "homepage": "https://github.com/LyAi-labs/lyai-voz#readme",
+  "bugs": {
+    "url": "https://github.com/LyAi-labs/lyai-voz/issues"
+  },
+  "keywords": [
+    "voice",
+    "dictation",
+    "speech-to-text",
+    "whisper",
+    "remote-ssh",
+    "windows",
+    "claude",
+    "ai"
+  ]
+}
