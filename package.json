@@ -3,7 +3,7 @@
   "displayName": "LyAi Voz",
   "description": "Dictate from your Windows microphone into a remote VS Code session (SSH): records, transcribes with your own command, and types the text where your cursor is.",
   "publisher": "lyai",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
